@@ -10,7 +10,7 @@ A minimal Retrieval-Augmented Generation (RAG) application built with Java 17, S
 - Models downloaded locally:
 
 ```bash
-ollama pull llama3.2
+ollama pull llama3.2:3b
 ollama pull nomic-embed-text
 ```
 
@@ -81,7 +81,7 @@ Edit `src/main/resources/application.properties`:
 ```properties
 server.port=8080
 ollama.base-url=http://localhost:11434
-ollama.chat-model=llama3.2
+ollama.chat-model=llama3.2:3b
 ollama.embedding-model=nomic-embed-text
 rag.top-k=3
 ```
@@ -93,7 +93,7 @@ rag.top-k=3
 3. The in-memory store retains each chunk and vector.
 4. On a question, Ollama embeds the question.
 5. The app retrieves the top-k chunks by cosine similarity.
-6. The retrieved context and question are sent to `llama3.2` for an answer.
+6. The retrieved context and question are sent to `llama3.2:3b` for an answer.
 
 ## Important limitations
 
