@@ -1,0 +1,9 @@
+Java RAG Demo Knowledge Base
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with a language model. A RAG application first converts documents into vector embeddings and stores those vectors. When a user asks a question, the application embeds the question, retrieves the most similar document chunks, and supplies those chunks as context to the language model.
+
+This demo uses Ollama locally. The nomic-embed-text model creates embeddings. The llama3.2 model generates answers. Document vectors are stored in an in-memory vector store using cosine similarity. Since the vector store is in memory, all indexed documents disappear when the application restarts.
+
+The application exposes POST /api/ask to ask questions, POST /api/documents to add text documents, and GET /api/health to check application status. The sample knowledge base is indexed at startup.
+
+For production use, consider persistent vector storage, authentication, document access controls, chunking by semantic boundaries, reranking, observability, and protection against prompt injection in retrieved documents.
